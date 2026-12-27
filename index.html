@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Cristian Saenz-Betancourt — Computational (Bio)Mechanics</title>
+<meta name="description" content="Cristian Saenz-Betancourt is a PhD researcher in computational (bio)mechanics, applying AI to computational mechanics, biomechanics, and crash simulation.">
+<meta name="author" content="Cristian Saenz-Betancourt">
+<meta property="og:title" content="Cristian Saenz-Betancourt — Computational (Bio)Mechanics">
+<meta property="og:description" content="AI in computational mechanics, biomechanics, and crash simulation.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23215CAF'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'%3ECS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+<script>
+  // Apply saved theme before paint to avoid a flash.
+  (function () {
+    document.documentElement.classList.add("js");
+    var t = localStorage.getItem("theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+
+<style>
+  /* ==================================================================
+     EDIT: university accent colour — pick one and put it in --brand
+       ETH Zurich  #215CAF     MIT  #A31F34
+       Stanford    #8C1515     LMU  #00883A
+     ================================================================== */
+  :root {
+    --brand: #215CAF;
+
+    --accent: var(--brand);
+    --on-accent: #ffffff;
+
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --card: #ffffff;
+    --text: #14171c;
+    --text-2: #4a515c;
+    --text-3: #7a818c;
+    --border: #e6e8ec;
+    --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .06);
+    --radius: 14px;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --maxw: 68rem;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1116;
+    --bg-soft: #141821;
+    --card: #161b24;
+    --text: #e8eaee;
+    --text-2: #b3b9c4;
+    --text-3: #838b98;
+    --border: #262c37;
+    --accent: color-mix(in srgb, var(--brand) 55%, #ffffff);
+    --on-accent: #0e1116;
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1116;
+      --bg-soft: #141821;
+      --card: #161b24;
+      --text: #e8eaee;
+      --text-2: #b3b9c4;
+      --text-3: #838b98;
+      --border: #262c37;
+      --accent: color-mix(in srgb, var(--brand) 55%, #ffffff);
+    --on-accent: #0e1116;
+      --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .container { max-width: var(--maxw); margin-inline: auto; padding-inline: 1.5rem; }
+
+  /* ---------- header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
+  .brand { font-weight: 600; color: var(--text); letter-spacing: -.01em; }
+  .brand:hover { text-decoration: none; }
+  .nav-links { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    display: block; padding: .4rem .7rem; border-radius: 8px;
+    color: var(--text-2); font-size: .9rem; font-weight: 500;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg-soft); text-decoration: none; }
+  .icon-btn {
+    display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+    color: var(--text-2); cursor: pointer;
+  }
+  .icon-btn:hover { color: var(--text); }
+  .icon-btn svg { width: 1.1rem; height: 1.1rem; }
+  .menu-btn { display: none; }
+  .sun { display: none; }
+  :root[data-theme="dark"] .sun { display: block; }
+  :root[data-theme="dark"] .moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sun { display: block; }
+    :root:not([data-theme="light"]) .moon { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 5rem 0 4rem; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 17rem; gap: 4rem; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .3rem .75rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+  }
+  .eyebrow .dot { width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+  h1 {
+    font-family: var(--serif); font-weight: 500; letter-spacing: -.02em;
+    font-size: clamp(1rem, 3.5vw, 3rem); line-height: 1.05; margin: 1.1rem 0 .75rem;
+    white-space: nowrap;
+  }
+  .affil { color: var(--text-2); font-size: 1.1rem; margin: 0 0 1.5rem; }
+  .affil strong { color: var(--text); font-weight: 600; }
+  .lead { font-size: 1.125rem; color: var(--text-2); max-width: 40rem; margin: 0 0 2rem; }
+  .lead a { font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .6rem 1rem; border-radius: 10px; font-size: .9rem; font-weight: 500;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn svg { width: 1rem; height: 1rem; }
+  .portrait {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000));
+    box-shadow: var(--shadow);
+  }
+  .portrait-figure { margin: 0; }
+  .portrait img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+  .portrait .initials {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 500 4.5rem/1 var(--serif); color: rgba(255, 255, 255, .92);
+  }
+  .portrait-signature {
+    margin: .65rem .85rem 0 0; color: var(--text); text-align: right;
+    font: 500 clamp(1.4rem, 2.5vw, 1.8rem)/1 "Caveat", cursive;
+    transform: rotate(-2deg);
+  }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 4.5rem 0; border-top: 1px solid var(--border); }
+  section.block.soft { background: var(--bg-soft); }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  h2 {
+    font-family: var(--serif); font-weight: 500; font-size: 2rem; letter-spacing: -.015em;
+    margin: 0; line-height: 1.2;
+  }
+  .kicker { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
+  h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .35rem; letter-spacing: -.005em; }
+  .muted { color: var(--text-3); }
+
+  /* news */
+  .news { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+  .news li { display: grid; grid-template-columns: 7rem 1fr; gap: 1.25rem; padding: .8rem 0; border-bottom: 1px dashed var(--border); }
+  .news li:last-child { border-bottom: 0; }
+  .news time { color: var(--text-3); font-size: .875rem; font-variant-numeric: tabular-nums; padding-top: .1rem; }
+  .news .hl { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: .1rem .45rem; border-radius: 6px; margin-right: .4rem; }
+
+  /* research cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.5rem; box-shadow: var(--shadow);
+  }
+  .card .num { font: 500 .8rem/1 var(--sans); color: var(--accent); letter-spacing: .08em; margin-bottom: 1rem; display: block; }
+  .card p { margin: 0; color: var(--text-2); font-size: .95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+  .tag { font-size: .75rem; color: var(--text-2); border: 1px solid var(--border); padding: .15rem .55rem; border-radius: 999px; }
+
+  /* publications */
+  .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .filter {
+    font: 500 .85rem var(--sans); padding: .4rem .85rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--text-2);
+  }
+  .filter[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pubs { display: grid; gap: 1rem; }
+  .pub {
+    display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; align-items: start;
+    padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .pub:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); box-shadow: var(--shadow); }
+  .pub[hidden] { display: none; }
+  .thumb {
+    aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--bg-soft);
+    border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-3); font-size: .75rem;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pub h3 { font-size: 1.05rem; line-height: 1.4; }
+  .authors { color: var(--text-2); font-size: .92rem; margin: 0 0 .3rem; }
+  .authors .me { color: var(--text); font-weight: 600; }
+  .venue { font-size: .88rem; color: var(--text-2); margin: 0 0 .75rem; }
+  .venue em { font-style: italic; }
+  .badge { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .03em; padding: .12rem .5rem; border-radius: 6px; margin-left: .35rem; vertical-align: 1px; }
+  .badge.award { color: #9a6700; background: #fff4d6; }
+  :root[data-theme="dark"] .badge.award { color: #f2c14e; background: #3a2f10; }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .links a, .links summary {
+    font-size: .78rem; font-weight: 500; padding: .2rem .6rem; border-radius: 6px;
+    border: 1px solid var(--border); color: var(--text-2); cursor: pointer; list-style: none;
+  }
+  .links a:hover, .links summary:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .links summary::-webkit-details-marker { display: none; }
+  .links details { display: contents; }
+  .links details[open] pre { display: block; }
+  pre.bib {
+    flex-basis: 100%; margin: .5rem 0 0; padding: .9rem 1rem; border-radius: 10px;
+    background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-2);
+    font: .78rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre;
+  }
+
+  /* timeline */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .col-title { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 1.25rem; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--border); }
+  .timeline li { position: relative; padding-bottom: 1.6rem; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: calc(-1.25rem - 6px); top: .45rem;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+  }
+  .timeline .when { font-size: .8rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .timeline h3 { margin: .1rem 0 .1rem; }
+  .timeline p { margin: 0; color: var(--text-2); font-size: .93rem; }
+
+  /* teaching & service */
+  .list-plain { list-style: none; margin: 0; padding: 0; }
+  .list-plain li { padding: .55rem 0; border-bottom: 1px dashed var(--border); color: var(--text-2); font-size: .95rem; }
+  .list-plain li:last-child { border-bottom: 0; }
+  .list-plain strong { color: var(--text); font-weight: 600; }
+
+  /* contact */
+  .contact-card {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: center;
+    padding: 2.5rem; border-radius: 20px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .contact-card p { color: var(--text-2); margin: .5rem 0 1.5rem; }
+  .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; font-size: .93rem; }
+  .contact-list li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; }
+  .contact-list span { color: var(--text-3); }
+
+  footer { padding: 2.5rem 0 3rem; color: var(--text-3); font-size: .85rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  /* reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: 1fr; }
+    .two-col, .contact-card { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .menu-btn { display: inline-grid; }
+    .nav-links {
+      position: absolute; top: 4rem; left: 0; right: 0; flex-direction: column; align-items: stretch;
+      padding: .75rem 1.5rem 1.25rem; background: var(--bg); border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .hero { padding: 3rem 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .portrait-figure { width: 10rem; order: -1; }
+    .portrait { border-radius: 12px; }
+    .portrait .initials { font-size: 3rem; }
+    .pub { grid-template-columns: 1fr; }
+    .thumb { max-width: 20rem; }
+    .news li { grid-template-columns: 1fr; gap: .1rem; }
+    .contact-card { padding: 1.75rem; }
+  }
+</style>
+</head>
+
+<body>
+<header class="site">
+  <div class="container nav">
+    <a class="brand" href="#top">Cristian Saenz-Betancourt</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#news">News</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="personal.html">Personal Interests</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:.5rem">
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Computational (Bio)Mechanics</span>
+        <h1>Cristian Saenz-Betancourt</h1>
+        <p class="affil">
+          PhD Candidate in <strong>Computational (Bio)Mechanics</strong><br>
+          <a href="https://www.lmu.de/en/">University of Munich (LMU)</a> and BMW Group
+        </p>
+        <p class="lead">
+          My research interests are in AI for
+          <a href="#research">computational mechanics</a>, <a href="#research">biomechanics</a>, and
+          <a href="#research">crash simulation</a>.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:C.Betancourt@campus.lmu.de?subject=CV%20request&amp;body=Please%20share%20your%20CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            CV
+          </a>
+          <a class="btn" href="mailto:C.Betancourt@campus.lmu.de">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+          <a class="btn" href="https://scholar.google.com/scholar?q=Cristian+Saenz-Betancourt">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6V16c0 1.9 3 3.5 6.8 3.5s6.8-1.6 6.8-3.5v-3.4L12 16.3l-6.8-3.7z"/></svg>
+            Scholar
+          </a>
+          <a class="btn" href="https://github.com/CestBetancourt">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/ccsb">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://orcid.org/0000-0002-1918-0334">
+            ORCID
+          </a>
+        </div>
+      </div>
+      <figure class="portrait-figure">
+        <div class="portrait">
+          <span class="initials" aria-hidden="true">CS</span>
+          <img src="assets/IMG_1226.PNG" alt="Portrait of Cristian Saenz-Betancourt" onerror="this.remove()">
+        </div>
+        <figcaption class="portrait-signature">Saenz-Betancourt</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ======================= NEWS ======================= -->
+  <section class="block" id="news">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="kicker">Updates</span><h2>News</h2></div>
+      </div>
+      <ul class="news reveal">
+        <li><time datetime="2026-10">Oct 2026</time><div><span class="hl">Paper</span>Good news: our paper on <a href="#publications">using neural networks as stochastic constitutive models</a> is now online in CMAME.</div></li>
+        <li><time datetime="2026-07">Jul 2026</time><div><span class="hl">Conference</span>We shared our work on <a href="#publications">AI-driven bone modeling</a> at WCCM-ECCOMAS in Munich. Huge conference!</div></li>
+        <li><time datetime="2026-06">Jun 2026</time><div><span class="hl">Work</span>I spent some time at BMW of North America's Woodcliff Lake campus :)</div></li>
+        <li><time datetime="2026-05">May 2026</time><div><span class="hl">Research</span>I spent some weeks visiting Ohio State's Injury Biomechanics Research Center.</div></li>
+        <li><time datetime="2026-05">May 2026</time><div><span class="hl">Conferences</span>We shared our work on <a href="#publications">rib biomechanics</a> at ESV and the Injury Biomechanics Symposium.</div></li>
+        <li><time datetime="2025-10">Oct 2025</time><div><span class="hl">Conference</span>We brought our AI and LS-DYNA work to the Ansys EMEA Transportation Summit in Munich.</div></li>
+        <li><time datetime="2025-09">Sep 2025</time><div><span class="hl">Conference</span>We shared our <a href="#publications">bone-modeling work</a> at COMPLAS 2025 in Barcelona.</div></li>
+        <li><time datetime="2025-02">Feb 2025</time><div><span class="hl">Conference</span>Viva la France, we are in Paris! My first international conference presentation was at DTE-AICOMAS 2025, where I shared our research on <a href="#publications">data-driven bone modeling</a>.</div></li>
+        <li><time datetime="2024-01">Jan 2024</time><div><span class="hl">PhD</span>I started my PhD in computational biomechanics at LMU, working with BMW Group.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= RESEARCH ======================= -->
+  <section class="block soft" id="research">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="kicker">Research interests</span><h2>Research</h2></div>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>AI &amp; Computational Mechanics</h3>
+          <p>ANNs for nonlinear constitutive modeling and surrogate models; online deployment; explicit and implicit FEM solvers; physics constraints; and intrusive stochastic methods for uncertain materials.</p>
+          <div class="tags"><span class="tag">Constitutive ANNs</span><span class="tag">FEM</span><span class="tag">LS-DYNA</span><span class="tag">NASTRAN</span><span class="tag">Stochastic methods</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>Geometric Learning &amp; Generative Modeling</h3>
+          <p>Latent geometric representations; statistical shape models; generative point-cloud-to-mesh-to-simulation workflows; uncertain geometries and fields.</p>
+          <div class="tags"><span class="tag">Latent geometry</span><span class="tag">Shape models</span><span class="tag">Uncertainty</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>Simulation–Measurement Integration</h3>
+          <p>Hardware-informed direct and inverse validation; optimization-based parameter identification and calibration; deterministic methods; stochastic inference (MCMC).</p>
+          <div class="tags"><span class="tag">Validation</span><span class="tag">Calibration</span><span class="tag">MCMC</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PUBLICATIONS ======================= -->
+  <section class="block" id="publications">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="kicker">Selected work</span><h2>Publications</h2></div>
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button class="filter" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="conference" aria-pressed="false">Conference</button>
+          <button class="filter" data-filter="journal" aria-pressed="false">Journal</button>
+          <button class="filter" data-filter="preprint" aria-pressed="false">Preprint</button>
+        </div>
+      </div>
+      <p class="muted reveal" style="margin:-1rem 0 1.5rem;font-size:.9rem">* equal contribution · Full list on <a href="https://scholar.google.com/scholar?q=Cristian+Saenz-Betancourt">Google Scholar</a></p>
+
+      <div class="pubs">
+        <!-- EDIT: copy one <article class="pub"> block per paper. data-type = conference | journal | preprint -->
+        <article class="pub reveal" data-type="journal">
+          <div class="thumb" aria-hidden="true">2027</div>
+          <div>
+            <h3>Recurrent neural network constitutive model for human rib cortical bone and its biological variability: Transitioning from deterministic to intrusive stochastic explicit FEM</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Victor Ocampo-Zalvide, Philipp Wernicke, Steffen Peldschus, Fabian Duddeck</p>
+            <p class="venue"><em>Computer Methods in Applied Mechanics and Engineering</em>, 464 (2027), 119532 <span class="muted">(published online October 2026)</span></p>
+            <div class="links">
+              <a href="https://doi.org/10.1016/j.cma.2026.119532">DOI</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="conference">
+          <div class="thumb" aria-hidden="true">2026</div>
+          <div>
+            <h3>AI Human Bone Material Model for Stochastic Explicit FEM Simulations</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Philipp Wernicke, Steffen Peldschus, Fabian Duddeck</p>
+            <p class="venue"><em>17th World Congress on Computational Mechanics &amp; 10th European Congress on Computational Methods in Applied Sciences and Engineering (WCCM-ECCOMAS 2026)</em>, Munich, Germany · July 19–24, 2026 · Session MS132E</p>
+            <div class="links">
+              <a href="https://colloquiam.com/s/Saenz-Betancourt*_et_al_2026a">PDF</a>
+              <a href="https://wccm-eccomas2026.org/event/contribution/a15845ba-d12b-11f0-b527-000c29ddfc0c">Conference page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="conference">
+          <div class="thumb" aria-hidden="true">2026</div>
+          <div>
+            <h3>Incorporating Cortical Bone Property Variability into Simulations of Isolated Ribs under Anterior-Posterior Bending</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Philipp Wernicke, Yun-Seok Kang, Steffen Peldschus, Amanda Agnew</p>
+            <p class="venue"><em>21st Injury Biomechanics Symposium (IBS)</em>, Charlottesville, Virginia, USA · May 20–22, 2026</p>
+            <div class="links">
+              <a href="https://injurybiomechglobal.org/wp-content/uploads/2026/05/SaenzBetancourt-21st-IBS.pdf">PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="conference">
+          <div class="thumb" aria-hidden="true">2026</div>
+          <div>
+            <h3>Impact of External Geometric Variation of Human Ribs on Biomechanical Response</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Philipp Wernicke, Yun-Seok Kang, Steffen Peldschus, Amanda M. Agnew</p>
+            <p class="venue"><em>28th International Technical Conference on the Enhanced Safety of Vehicles (ESV)</em>, Toronto, Canada · May 12–15, 2026 · Paper No. 26-165</p>
+            <div class="links">
+              <a href="https://static.nhtsa.gov/esv/pdf/ESV/Proceedings/28/ESV26-165_SaenzBetancourt.pdf">PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="conference">
+          <div class="thumb" aria-hidden="true">2025</div>
+          <div>
+            <h3>A Flexible Method to Integrate AI Models (PyTorch) into LS-DYNA User Defined Material Subroutines</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Balazs Fodor, Fabian Duddeck, Steffen Peldschus</p>
+            <p class="venue"><em>2025 Ansys EMEA Transportation Summit and LS-DYNA Conference</em>, Munich, Germany · October 28–29, 2025</p>
+            <div class="links">
+              <a href="https://lsdyna.synopsys.com/wp-content/uploads/2025/11/AIML_Betancourt_BMW.pdf">PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="conference">
+          <div class="thumb" aria-hidden="true">2025</div>
+          <div>
+            <h3>AI-Driven Elastoplastic Bone Model Considering Biological Variability for Automotive Safety</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Philipp Wernicke, Fabian Duddeck, Steffen Peldschus</p>
+            <p class="venue"><em>18th Conference of the COMPLAS Series on Computational Plasticity and Related Topics (COMPLAS 2025)</em>, Barcelona, Spain · September 2–5, 2025</p>
+            <div class="links">
+              <a href="https://complas2025.cimne.com/event/contribution/38e360b0-f5d3-11ef-b602-000c29ddfc0c">Conference page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="conference">
+          <div class="thumb" aria-hidden="true">2025</div>
+          <div>
+            <h3>Data-Driven Material Modeling for Human Bone Tissue in the Context of Automotive Crash Simulation</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, Dustin Draper, Steffen Peldschus</p>
+            <p class="venue"><em>Digital Twins in Engineering &amp; Artificial Intelligence and Computational Methods in Applied Science (DTE-AICOMAS 2025)</em>, Paris, France · February 17–21, 2025</p>
+            <div class="links">
+              <a href="https://congressarchive.cimne.com/dte_aicomas_2025/abstracts/93698c5f8b0c11efb344000c29ddfc0c.pdf">PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="journal">
+          <div class="thumb" aria-hidden="true">2024</div>
+          <div>
+            <h3>Model Parameter Calibration for Vibration Fatigue Analysis by Means of Bayesian Updating and Artificial Neural Network Based Surrogate Models</h3>
+            <p class="authors">S. Maier, <span class="me">Cristian Saenz-Betancourt</span>, F. Bachmann, R. Feldmann, B. Götz, F. Duddeck</p>
+            <p class="venue"><em>Journal of Verification, Validation and Uncertainty Quantification</em>, 9(3), 2024</p>
+            <div class="links">
+              <a href="https://doi.org/10.1115/1.4065826">DOI</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub reveal" data-type="journal">
+          <div class="thumb" aria-hidden="true">2022</div>
+          <div>
+            <h3>Effect of boronising on the cavitation erosion resistance of stainless steel used for hydromachinery applications</h3>
+            <p class="authors"><span class="me">Cristian Saenz-Betancourt</span>, S. A. Rodríguez, J. J. Coronado</p>
+            <p class="venue"><em>Wear</em>, 498–499 (2022), 204330</p>
+            <div class="links">
+              <a href="https://doi.org/10.1016/j.wear.2022.204330">DOI</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXPERIENCE & EDUCATION ======================= -->
+  <section class="block soft" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="kicker">Background</span><h2>Education &amp; Experience</h2></div>
+      </div>
+      <div class="two-col">
+        <div class="reveal">
+          <p class="col-title">Education</p>
+          <ul class="timeline">
+            <li><span class="when">2024 — present</span><h3>PhD in Computational Biomechanics</h3><p><a href="https://www.lmu.de/en/">University of Munich (LMU)</a></p></li>
+            <li><span class="when">2023</span><h3>MSc in Computational Mechanics</h3><p><a href="https://www.tum.de/en/">Technical University of Munich (TUM)</a></p></li>
+            <li><span class="when">2020</span><h3>Mechanical Engineering Degree (Ing. Mecánico)</h3><p><a href="https://www.univalle.edu.co/">Universidad del Valle (UV)</a></p></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <p class="col-title">Experience</p>
+          <ul class="timeline">
+            <li><span class="when">Jan 2024 — present</span><h3>Doctoral Researcher (ProMotion)</h3><p>Crash simulation and biomechanics, Complete Vehicle Department, BMW Group, Munich</p></li>
+            <li><span class="when">May 2026</span><h3>Visiting Researcher</h3><p>Injury Biomechanics Research Center, The Ohio State University, Columbus, Ohio</p></li>
+            <li><span class="when">Apr 2023 — Nov 2023</span><h3>Master's Thesis Researcher</h3><p>Fatigue simulation, Complete Vehicle Department, BMW Group, Munich</p></li>
+            <li><span class="when">Oct 2023 — Mar 2026</span><h3>Research Intern</h3><p>Fatigue simulation, Complete Vehicle Department, BMW Group, Munich</p></li>
+            <li><span class="when">Jan 2019 — Mar 2020</span><h3>Student Researcher</h3><p>Research Group on Fatigue and Surfaces (GIFS), Universidad del Valle</p></li>
+            <li><span class="when">May 2018 — Aug 2018</span><h3>Engineering Intern</h3><p>Project planning. Truck cab body shop, MAN Truck &amp; Bus, Munich</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TEACHING, AWARDS & SERVICE ======================= -->
+  <section class="block" id="teaching">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="kicker">Beyond research</span><h2>Teaching, Awards &amp; Service</h2></div>
+      </div>
+      <div class="two-col">
+        <div class="reveal">
+          <p class="col-title">Teaching</p>
+          <ul class="list-plain">
+            <li><strong>Thesis advisor</strong>, 3 master's theses</li>
+          </ul>
+          <p class="col-title" style="margin-top:2rem">Service</p>
+          <ul class="list-plain">
+            <li><strong>Conference support</strong>, <a href="https://ircobi.org/">International Research Council on the Biomechanics of Injury (IRCOBI) Conference</a>, <a href="https://www.lmu.de/en/">University of Munich (LMU)</a> · September 9–11, 2026</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <p class="col-title">Awards &amp; Fellowships</p>
+          <p class="muted">DAAD stands for <a href="https://www.daad.de/en/">Deutscher Akademischer Austauschdienst</a> (German Academic Exchange Service).</p>
+          <ul class="list-plain">
+            <li><strong><a href="https://www.daad.de/en/">DAAD</a> Scholarship for Master's Studies in Germany</strong>, 2020–2023</li>
+            <li><strong><a href="https://www.daad.de/en/">DAAD</a> Young Engineers Scholarship</strong>, 2017–2018</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT ======================= -->
+  <section class="block soft" id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div>
+          <span class="kicker">Get in touch</span>
+          <h2>Let's talk research</h2>
+          <p>I'm always happy to discuss collaborations, talks, or opportunities. The best way to reach me is by email.</p>
+          <a class="btn primary" href="mailto:C.Betancourt@campus.lmu.de">C.Betancourt@campus.lmu.de</a>
+        </div>
+        <ul class="contact-list">
+          <li><span>Office</span><div>FIZ Research and Innovation Center<br>Munich, Germany</div></li>
+          <li><span>GitHub</span><a href="https://github.com/CestBetancourt">CestBetancourt</a></li>
+          <li><span>Scholar</span><a href="https://scholar.google.com/scholar?q=Cristian+Saenz-Betancourt">Google Scholar</a></li>
+          <li><span>ORCID</span><a href="https://orcid.org/0000-0002-1918-0334">0000-0002-1918-0334</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Cristian Saenz-Betancourt</span>
+    <span>Last updated: December 2026</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Theme toggle
+  document.getElementById("theme-btn").addEventListener("click", function () {
+    var root = document.documentElement;
+    var current = root.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+
+  // Mobile menu
+  var menuBtn = document.getElementById("menu-btn");
+  var links = document.getElementById("nav-links");
+  menuBtn.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  links.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); }
+  });
+
+  // Publication filter
+  document.querySelectorAll(".filter").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll(".filter").forEach(function (b) { b.setAttribute("aria-pressed", b === btn); });
+      document.querySelectorAll(".pub").forEach(function (p) {
+        p.hidden = !(f === "all" || p.dataset.type === f);
+      });
+    });
+  });
+
+  // Highlight active nav link
+  var sections = document.querySelectorAll("main section[id]");
+  var navMap = {};
+  links.querySelectorAll("a").forEach(function (a) { navMap[a.getAttribute("href").slice(1)] = a; });
+  var navObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && navMap[en.target.id]) {
+        Object.values(navMap).forEach(function (a) { a.classList.remove("active"); });
+        navMap[en.target.id].classList.add("active");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(function (s) { navObs.observe(s); });
+
+  // Reveal on scroll
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { revObs.observe(el); });
+</script>
+</body>
+</html>
